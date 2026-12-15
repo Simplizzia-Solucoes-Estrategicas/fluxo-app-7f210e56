@@ -132,7 +132,19 @@
   .pac{display:flex;flex-direction:column;position:relative}
   .escura .pac.rec{border:2px solid var(--rosa)}
   .pac .selo{position:absolute;top:-15px;left:22px;background:var(--branco);color:var(--roxo);font-family:var(--display);font-weight:700;font-size:.86rem;padding:3px 14px;border-radius:999px}
-  .pac h3{font-size:1.7rem;margin-top:6px;text-transform:uppercase}
+  .pac h3{font-size:1.6rem;margin-top:6px;text-transform:uppercase;line-height:1.05}
+  .pac-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;min-height:96px;margin-bottom:8px}
+  .cao{flex:none;color:var(--rosa);fill:currentColor;overflow:visible}
+  .cao.p{height:46px}.cao.m{height:66px}.cao.g{height:90px}
+  .cao .orelha{fill:var(--tinta);opacity:.35}
+  .cao .rabo{transform-box:fill-box;transform-origin:100% 100%;animation:abana .45s ease-in-out infinite alternate}
+  .cao.m .rabo{animation-duration:.55s}.cao.g .rabo{animation-duration:.7s}
+  .cao .pata{transform-box:fill-box;transform-origin:50% 0}
+  .pac:hover .cao .pata:nth-of-type(odd){animation:passo .35s ease-in-out infinite alternate}
+  .pac:hover .cao .pata:nth-of-type(even){animation:passo .35s ease-in-out infinite alternate-reverse}
+  @keyframes abana{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+  @keyframes passo{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+  @media (prefers-reduced-motion: reduce){.cao .rabo,.cao .pata{animation:none!important}}
   .pac .para{color:var(--claro-2);font-size:.95rem;margin-bottom:16px;min-height:3em}
   .pac ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
   .pac li{padding:8px 0 8px 26px;border-top:1px solid var(--borda);font-size:.93rem;color:var(--claro-2);position:relative}
@@ -244,6 +256,9 @@
     .faq .r p{font-size:.9rem}
     .fecha{min-height:247mm;display:flex;align-items:center}
     .fecha .wrap{width:100%}
+    .cao .rabo,.cao .pata{animation:none!important}
+    .pac-topo{min-height:80px}
+    .cao.p{height:38px}.cao.m{height:54px}.cao.g{height:74px}
     .hero .logo{height:52px}
     footer img{height:56px}
     footer{min-height:50mm;padding:40px 0;display:flex;flex-direction:column;justify-content:center}
@@ -373,7 +388,7 @@
     <p class="lead">Os valores já têm a Condição Parceiro, com 20% a menos nos 12 primeiros meses. Todos incluem o diagnóstico do funil.</p>
     <div class="grid g3" style="margin-top:34px">
       <article class="card pac">
-        <h3>Essencial</h3>
+        <div class="pac-topo"><h3>Pequeno Porte</h3><svg class="cao p" viewBox="0 0 100 60" role="img" aria-label="Silhueta de cachorro de pequeno porte"><rect x="14" y="22" width="62" height="20" rx="10.0"/><circle cx="80" cy="20" r="11"/><rect x="86" y="19" width="13" height="9" rx="4.5"/><path class="orelha" d="M72 12 q-6 10 1 20 q5-8 3-20z"/><rect class="pata" x="20" y="36" width="7" height="16" rx="3.5"/><rect class="pata" x="30" y="36" width="7" height="16" rx="3.5"/><rect class="pata" x="60" y="36" width="7" height="16" rx="3.5"/><rect class="pata" x="69" y="36" width="7" height="16" rx="3.5"/><path class="rabo" d="M18 29 Q6 22 5 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></div>
         <div class="para">Para começar com mídia e loja no mesmo time.</div>
         <ul>
           <li>Diagnóstico do funil, por nossa conta</li>
@@ -388,10 +403,10 @@
       </article>
       <article class="card pac rec">
         <span class="selo">O que a gente recomenda</span>
-        <h3>Integrado</h3>
+        <div class="pac-topo"><h3>Médio Porte</h3><svg class="cao m" viewBox="0 0 100 82" role="img" aria-label="Silhueta de cachorro de médio porte"><rect x="16" y="30" width="58" height="24" rx="12.0"/><rect x="60" y="16" width="15" height="24" rx="7.5"/><circle cx="74" cy="16" r="12"/><rect x="82" y="14" width="16" height="11" rx="5.5"/><path class="orelha" d="M66 8 q-7 12 1 24 q6-10 3-24z"/><rect class="pata" x="21" y="48" width="8" height="28" rx="4.0"/><rect class="pata" x="32" y="48" width="8" height="28" rx="4.0"/><rect class="pata" x="58" y="48" width="8" height="28" rx="4.0"/><rect class="pata" x="67" y="48" width="8" height="28" rx="4.0"/><path class="rabo" d="M20 35 Q6 28 5 14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></div>
         <div class="para">Tira o criativo das costas da equipe e ainda explica o produto.</div>
         <ul>
-          <li>Tudo do Essencial</li>
+          <li>Tudo do Pequeno Porte</li>
           <li class="mais">15 criativos por mês, no lugar de 8<small>15 ideias diferentes, cada uma em até 3 formatos</small></li>
           <li class="mais">4 roteiros de conteúdo por mês sobre os benefícios dos petiscos</li>
         </ul>
@@ -400,10 +415,10 @@
         <button class="btn btn-p" type="button" data-pacote="integrado">Simular a partir deste</button>
       </article>
       <article class="card pac">
-        <h3>Completo</h3>
+        <div class="pac-topo"><h3>Grande Porte</h3><svg class="cao g" viewBox="0 0 100 104" role="img" aria-label="Silhueta de cachorro de grande porte"><rect x="16" y="36" width="60" height="26" rx="13.0"/><rect x="60" y="14" width="16" height="32" rx="8.0"/><circle cx="75" cy="14" r="13"/><rect x="83" y="11" width="17" height="12" rx="6.0"/><path class="orelha" d="M66 6 q-7 13 1 26 q6-11 3-26z"/><rect class="pata" x="20" y="54" width="9" height="42" rx="4.5"/><rect class="pata" x="32" y="54" width="9" height="42" rx="4.5"/><rect class="pata" x="57" y="54" width="9" height="42" rx="4.5"/><rect class="pata" x="67" y="54" width="9" height="42" rx="4.5"/><path class="rabo" d="M20 41 Q4 34 4 18" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></div>
         <div class="para">Para quem quer redes sociais e Mercado Livre no mesmo plano.</div>
         <ul>
-          <li>Tudo do Integrado</li>
+          <li>Tudo do Médio Porte</li>
           <li class="mais">8 posts e 2 motions por mês, com calendário, legendas e publicação</li>
           <li class="mais">KV das redes e guia de marca para IA, sem custo</li>
           <li class="mais">Mercado Livre Ads</li>
@@ -478,7 +493,7 @@
       </form>
 
       <aside class="resumo" id="resumo" aria-live="polite">
-        <div class="pacnome" id="r-pacote">Integrado</div>
+        <div class="pacnome" id="r-pacote">Médio Porte</div>
         <h3>Mensalidade</h3>
         <p class="sub">Com a Condição Parceiro, nos 12 primeiros meses</p>
         <div class="total"><span id="r-total">R$ 0</span><small>/mês</small></div>
@@ -572,9 +587,9 @@
     imgmkt:{n:"Imagens de produto para marketplace", p:2400, m:0}
   };
   var PACOTES = {
-    essencial:{n:"Essencial", s:["loja","google","meta","cri8"]},
-    integrado:{n:"Integrado", s:["loja","google","meta","cri15","valor"]},
-    completo:{n:"Completo", s:["loja","google","meta","cri15","valor","posts","motions","calendario","ml","kv"]}
+    essencial:{n:"Pequeno Porte", s:["loja","google","meta","cri8"]},
+    integrado:{n:"Médio Porte", s:["loja","google","meta","cri15","valor"]},
+    completo:{n:"Grande Porte", s:["loja","google","meta","cri15","valor","posts","motions","calendario","ml","kv"]}
   };
   var pronto = false;
   var brl = function(v){return "R$ "+Math.round(v).toLocaleString("pt-BR");};
