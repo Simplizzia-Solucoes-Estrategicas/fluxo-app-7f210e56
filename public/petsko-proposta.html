@@ -202,10 +202,46 @@
   footer{background:var(--tinta);color:var(--claro-2);padding:40px 0 110px;text-align:center;font-size:.85rem}
   footer img{height:40px;width:auto;display:block;margin:0 auto 10px}
   @media(min-width:961px){footer{padding-bottom:40px}}
+  .so-pdf{display:none}
+  .baixar{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+  footer a{color:var(--claro)}
+  @page{size:A4;margin:0}
   @media print{
-    .barra,.btn,.resumo .aviso{display:none!important}
-    .hero{min-height:auto}
-    section{break-inside:avoid;padding:48px 0}
+    html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:14px}
+    .barra,.btn,.resumo .aviso,.cfg,.so-tela{display:none!important}
+    .so-pdf{display:block}
+    .hero{min-height:297mm;height:297mm;break-after:page}
+    .hero-izzi img{transform:none!important}
+    section{padding:44px 0}
+    .depois-escura{margin-top:0;border-radius:0}
+    .escura{border-radius:0}
+    .ponto,.jornada li,.card,.camada,.tempo li,.bloco-roxo,.faq details,.porque,.atend,.link-pdf{break-inside:avoid}
+    h2{break-after:avoid}
+    .bloco-roxo{position:static}
+    .g3{grid-template-columns:repeat(3,1fr)!important}
+    .bonus{grid-template-columns:1.3fr .7fr!important;gap:28px}
+    .porque{grid-template-columns:.8fr 1fr 1fr!important}
+    .tempo{grid-template-columns:repeat(4,1fr)!important}
+    .ponto{grid-template-columns:.8fr 1.2fr!important}
+    .pac .para{min-height:0}
+    .faq summary::after{display:none}
+    #quem,#pacotes{min-height:297mm}
+    #monte{display:none}
+    #pacotes{padding:34px 0}
+    #pacotes h2{font-size:2.6rem}
+    #pacotes .grid{margin-top:22px!important}
+    .pac{padding:22px 18px}
+    .pac li{padding:6px 0 6px 24px;font-size:.84rem}
+    .pac li::before{top:12px}
+    .nota-cri{margin-top:16px;font-size:.88rem}
+    .link-pdf{margin-top:16px!important;padding:16px 20px!important}
+    .preco{font-size:1.8rem}
+    .link-pdf strong{color:var(--tinta)}
+    #quem,#pacotes,#perguntas{break-before:page}
+    .link-pdf{margin-top:26px;background:var(--branco);color:var(--tinta);border-radius:24px;padding:26px 26px}
+    .link-pdf p{color:var(--tinta-2);margin:0 0 8px}
+    .link-pdf a{color:var(--roxo);font-weight:700;word-break:break-all}
   }
 </style>
 </head>
@@ -213,12 +249,12 @@
 
 <header class="hero">
   <div class="hero-inner">
-    <img class="logo" src="logo-branca.png" alt="Simplizzia">
+    <img class="logo" src="logo-branca.png" alt="Simplizzia" width="2269" height="1134">
     <div class="hero-titulo">
       <h1><span>Oi, Petsko!</span><span>Somos a Simplizzia!</span></h1>
     </div>
     <div class="hero-izzi" data-magnet="3" aria-hidden="true">
-      <img src="izzi-3d.png" alt="">
+      <img src="izzi-3d.png" alt="" width="1152" height="928">
     </div>
     <div class="hero-base">
       <p class="apoio">Uma proposta para a Petsko ganhar mais clientes novos todo mês.</p>
@@ -359,13 +395,21 @@
       </article>
     </div>
     <p class="nota-cri"><strong>Como contam os criativos:</strong> cada criativo é uma ideia nova, entregue pronta para subir nos formatos que a campanha usa, até 3 por ideia (por exemplo feed, stories e reels). Precisa de outros tamanhos, como banner da loja ou imagem de marketplace? A gente orça à parte.</p>
+    <div class="link-pdf so-pdf">
+      <p><strong>Na versão online dá para montar a combinação e ver o valor na hora.</strong> Marquem os módulos que fizerem sentido e copiem o resumo para mandar pra gente.</p>
+      <a href="https://app.simplizzia.com.br/petsko-proposta.html#monte">app.simplizzia.com.br/petsko-proposta.html#monte</a>
+    </div>
   </div>
 </section>
 
 <section id="monte" class="escura">
   <div class="wrap">
     <h2>Ou monte a sua</h2>
-    <p class="lead">Tire e coloque o que quiser. O resumo mostra separado o que é mensal e o que é pago uma vez só.</p>
+    <p class="lead so-tela">Tire e coloque o que quiser. O resumo mostra separado o que é mensal e o que é pago uma vez só.</p>
+    <div class="link-pdf so-pdf">
+      <p><strong>Na versão online dá para montar a combinação e ver o valor na hora.</strong> Marquem os módulos que fizerem sentido e copiem o resumo para mandar pra gente.</p>
+      <a href="https://app.simplizzia.com.br/petsko-proposta.html#monte">app.simplizzia.com.br/petsko-proposta.html#monte</a>
+    </div>
     <div class="cfg">
       <form class="grupos" id="cfg" onsubmit="return false">
         <fieldset>
@@ -472,14 +516,16 @@
     <p class="lead">Montem a combinação que fizer sentido para vocês e mandem para a gente. Ajustamos juntos o que precisar.</p>
     <div class="acoes">
       <a class="btn btn-p" href="#monte">Montar a minha proposta</a>
+      <a class="btn baixar" href="petsko-proposta.pdf" download>Baixar em PDF</a>
     </div>
+    <p class="so-pdf" style="margin-top:18px">Para montar a combinação online: <a href="https://app.simplizzia.com.br/petsko-proposta.html#monte" style="color:var(--roxo);font-weight:700">app.simplizzia.com.br/petsko-proposta.html#monte</a></p>
     <p style="margin-top:18px">Qualquer dúvida, é só chamar a Rafa ou a Adrielle no WhatsApp.</p>
   </div>
 </section>
 </main>
 
 <footer>
-  <img src="logo-branca.png" alt="Simplizzia">
+  <img src="logo-branca.png" alt="Simplizzia" width="2269" height="1134" loading="lazy">
   simplizzia.com.br
 </footer>
 
@@ -511,6 +557,7 @@
     integrado:{n:"Integrado", s:["loja","google","meta","cri15","valor"]},
     completo:{n:"Completo", s:["loja","google","meta","cri15","valor","posts","motions","calendario","ml","kv"]}
   };
+  var pronto = false;
   var brl = function(v){return "R$ "+Math.round(v).toLocaleString("pt-BR");};
   var form = document.getElementById("cfg");
 
@@ -562,7 +609,7 @@
     if(!temMidia) nota = "Nenhum canal de mídia marcado. Dá para começar assim, mas loja e criativo rendem mais com mídia rodando junto.";
     else if(kvGratis) nota = "O KV das redes vem sem custo porque os posts estão marcados. "+nota;
     document.getElementById("r-nota").textContent = nota;
-    try{history.replaceState(null,"","#s="+s.join(","));}catch(e){}
+    if(pronto){ try{history.replaceState(null,"","#s="+s.join(","));}catch(e){} }
     return {s:s,total:total,tabela:tabela,pont:pont,nome:nome,kvGratis:kvGratis,unicos:unicos};
   }
 
@@ -596,7 +643,10 @@
 
   var h = location.hash.match(/s=([^&]*)/);
   if(h){ aplicar(h[1].split(",").filter(function(id){return ITENS[id];})); }
-  else { aplicar(PACOTES.integrado.s); try{history.replaceState(null,"",location.pathname);}catch(e){} }
+  else { aplicar(PACOTES.integrado.s); }
+  pronto = true;
+  if(location.hash==="#monte"){ window.addEventListener("load", function(){ document.getElementById("monte").scrollIntoView(); }); }
+  window.addEventListener("beforeprint", function(){ document.querySelectorAll(".faq details").forEach(function(d){ d.open = true; }); });
 
   var barra = document.getElementById("barra"), monte = document.getElementById("monte");
   if("IntersectionObserver" in window){
